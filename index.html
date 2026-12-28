@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our storybook</title>
+<meta name="claude:search" content="An interactive cream and pink handwritten scrapbook. The reader presses a heart seal, turns pages, flips polaroids and reaches a date invitation.">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2a2022;--pink:#d6246e;--blush:#ffd3e3;--paper:#fffaf1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:#f7ecdb;color:var(--ink);font:1.3rem/1.55 "Patrick Hand",cursive;text-align:center}
+h1,h2{font-family:"Gochi Hand",cursive;color:var(--pink);line-height:1.05;margin:.2em 0;font-size:clamp(2.4rem,9vw,4rem);font-weight:400}
+main{max-width:760px;margin:auto;padding:28px 18px 110px}
+.page{animation:turn .8s ease both;transform-origin:left}
+@keyframes turn{from{opacity:0;transform:perspective(1200px) rotateY(-35deg)}}
+button{font:700 1.3rem "Gochi Hand",cursive;cursor:pointer;border:2px solid var(--pink);background:var(--paper);color:var(--ink);border-radius:40px;padding:8px 24px}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pink{background:var(--pink);color:#fff}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:16px;align-items:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:3px dotted var(--pink)}
+nav[hidden]{display:none}
+.seal{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;width:170px;height:170px;border:0;background:none;padding:0;margin:20px auto;display:block;user-select:none;-webkit-user-select:none}
+.seal svg{width:100%;filter:drop-shadow(0 8px 10px #5a352533)}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin-top:28px}
+.pol{width:min(270px,82vw);height:340px;perspective:900px;padding:0;border:0;background:none;border-radius:0;position:relative;transform:rotate(-3deg)}
+.pol:nth-child(even){transform:rotate(3deg)}
+.pol::before{content:"🎀";position:absolute;top:-20px;left:42%;z-index:2;font-size:2rem}
+.in{position:absolute;inset:0;transition:transform .7s;transform-style:preserve-3d}
+.pol[aria-pressed=true] .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);color:var(--ink);padding:14px;box-shadow:0 10px 24px #5a35252e;display:flex;flex-direction:column;justify-content:center;font:1.4rem/1.3 "Gochi Hand",cursive}
+.back{transform:rotateY(180deg)}
+.ph{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#ffe4ee 0 14px,#ffd3e3 14px 28px);color:var(--ink);margin-bottom:8px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.heart{width:130px;min-height:130px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;font-size:1.15rem;padding:12px;border-style:dashed}
+.heart[aria-pressed=true]{background:var(--blush);color:#3a0820;font-family:"Gochi Hand",cursive}
+.paper{background:var(--paper);color:#2b0617;text-align:left;padding:32px 26px;margin-top:20px;box-shadow:0 10px 24px #5a35252e;font-size:1.35rem;animation:unfold 1s ease both}
+@keyframes unfold{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.ticket{border:2px dashed var(--pink);background:var(--paper);margin:14px auto;padding:14px;max-width:420px}
+.ticket b{display:block;font:700 1.8rem "Gochi Hand",cursive;color:var(--pink)}
+.fall{position:fixed;top:-40px;pointer-events:none;font-size:1.6rem;animation:fall 4s linear forwards;color:var(--pink)}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.card{background:var(--paper);box-shadow:0 14px 34px #5a352540;padding:34px 16px;margin:20px auto;max-width:440px;transform:rotate(-3deg)}
+.card h1{color:var(--ink);font-size:2.4rem}
+.boxes{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:24px}
+.box{border:0;background:none;border-radius:0;padding:4px}
+.box i{display:block;width:62px;height:62px;border:3px solid var(--ink);margin:auto;font:normal 3.2rem/52px "Gochi Hand";color:var(--pink)}
+.video-pol{margin:0;padding:14px;border:0;background:var(--paper);box-shadow:0 10px 24px #5a35252e;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;}
+.video-pol .ph{width:100%;height:250px;flex:none;margin:0;background:#21151d;overflow:hidden;}
+.video-pol video{display:block;width:100%;height:100%;object-fit:contain;background:#21151d;}
+.video-pol figcaption{font:1.4rem/1.3 "Gochi Hand",cursive;color:var(--ink);}
+.seal{touch-action:manipulation;cursor:pointer}
+#sw{position:absolute;opacity:0;width:1px;height:1px}
+.seal:focus-within{outline:3px solid var(--pink)}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<nav id="nav" hidden><button id="prev">Back</button><span id="count"></span><button id="next" class="pink">Turn the page</button></nav>
+<script>
+/* ===== EDIT ONLY THIS PART =====
+   Update the photo/video paths, captions and notes here. */
+const HER = "Shwe";
+const CHAPTERS = [
+ {title:"Our adventures", memories:[
+  {photo:"assets/photo-05.webp", caption:"Getaway to Ooty", note:"Can't wait to go again next year!!!!!"},
+  {photo:"assets/photo-02.webp", caption:"Hummingtree concert", note:"Never backing out of concerts with you &lt;3"},
+  {photo:"assets/photo-03.webp", caption:"Bday", note:"You're 20?! It's okay, bbg — I'll be 20 next year too!"}]},
+ {title:"The everyday us", memories:[
+  {photo:"assets/photo-04.webp", caption:"Video call", note:"Hehe"},
+  {photo:"assets/photo-01.webp", caption:"College", note:"Always my 🍓. Nom"},
+  {photo:"assets/photo-06.webp", caption:"Shopping", note:"Mmmmmmmmm"}]},
+ {title:"The good stuff", memories:[
+  {photo:"assets/photo-07.webp", caption:"Matcha and chill", note:""},
+  {photo:"assets/photo-08.webp", caption:"Goaaaaa", pos:"82% 50%", note:""},
+  {video:"assets/video-01.mp4", poster:"assets/video-poster.jpg", caption:"Cutie <3", note:""}]}
+];
+/* ===== END OF EDITABLE PART ===== */
+
+const app=document.getElementById("app"),nav=document.getElementById("nav");
+const flip=(cls,inner)=>`<button class="${cls}" aria-pressed="false">${inner}</button>`;
+const renderMemory=m=>m.video
+ ? `<figure class="pol video-pol"><div class="ph"><video controls playsinline preload="metadata" poster="${m.poster}" aria-label="${m.caption}"><source src="${m.video}" type="video/mp4">Your browser does not support this video.</video></div><figcaption>${m.caption}</figcaption></figure>`
+ : m.note
+   ? flip("pol",`<span class="in"><span class="face"><span class="ph"><img src="${m.photo}" alt="${m.caption}" style="object-position:${m.pos||"50% 50%"}"></span>${m.caption}</span><span class="face back">${m.note}</span></span>`)
+   : `<div class="pol static"><span class="face"><span class="ph"><img src="${m.photo}" alt="${m.caption}" style="object-position:${m.pos||"50% 50%"}"></span>${m.caption}</span></div>`;
+const pages=[
+ ()=>`<h1>For ${HER}</h1><p>This book is sealed. Only one person can open it.</p>
+  <label class="seal"><input type="checkbox" switch id="sw" aria-label="Tap the heart to open"><svg viewBox="0 0 100 100"><path id="h" d="M50 88C20 66 6 50 6 32C6 18 17 10 29 10c9 0 17 5 21 14 4-9 12-14 21-14 12 0 23 8 23 22 0 18-14 34-44 56Z" fill="#ffd3e3" stroke="#d6246e" stroke-width="3"/><path d="M50 40l-18-10v20Zm0 0 18-10v20Z" fill="#fffaf1" stroke="#d6246e"/><circle cx="50" cy="40" r="5" fill="#d6246e"/></svg></label><p>Tap the heart five times.</p>`,
+ ...CHAPTERS.map(c=>()=>`<h2>${c.title}</h2><div class="grid">${c.memories.map(renderMemory).join("")}</div>`),
+ ()=>`<h2>One last thing...</h2><div class="card">♥<h1>Will you go on a date with me? ♥</h1>💋<div class="boxes">${["yes","yes","obviously"].map(t=>`<button class="box"><i></i>${t}</button>`).join("")}</div></div>`
+];
+let i=0;
+function show(n){
+ i=Math.max(0,Math.min(pages.length-1,n));
+ app.innerHTML=`<section class="page">${pages[i]()}</section>`;
+ nav.hidden=i===0;
+ count.textContent=`${i} / ${pages.length-1}`;
+ next.style.visibility=i===pages.length-1?"hidden":"visible";
+ scrollTo(0,0);
+ if(i===0)hold();
+}
+function rain(){for(let k=0;k<40;k++){const s=document.createElement("span");s.className="fall";s.textContent=["♥","🎀","♡","💋"][k%4];s.style.left=Math.random()*95+"vw";s.style.animationDelay=Math.random()*2+"s";document.body.append(s);setTimeout(()=>s.remove(),7000)}}
+function hold(){
+ const sw=document.getElementById("sw"),h=document.getElementById("h");let taps=0;
+ sw.onchange=()=>{if(++taps>5)return;if(navigator.vibrate)navigator.vibrate(taps<5?40+taps*15:250);
+  h.style.transition="fill .3s";h.style.fill=["#ffc0da","#ffa3c8","#ff86b6","#ff6fa8","#d6246e"][taps-1];
+  if(taps===5)setTimeout(()=>{rain();show(1)},500)};
+}
+app.onclick=e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.matches(".pol,.heart")){const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);if(b.dataset.t)b.textContent=on?b.dataset.t:"♡"}
+ if(b.matches(".box")){b.firstChild.textContent="✓";app.querySelectorAll(".box").forEach(x=>x.disabled=true);setTimeout(()=>{rain();app.innerHTML=`<section class="page"><h1>It’s a date 🩷</h1><div class="card"><h1>Happy two years, Shwe.</h1><h2>1 January 2027</h2></div></section>`;scrollTo(0,0)},900)}
+};
+prev.onclick=()=>show(i-1);next.onclick=()=>show(i+1);
+onkeydown=e=>{if(i&&e.key==="ArrowRight")show(i+1);if(i&&e.key==="ArrowLeft")show(i-1)};
+show(0);
+</script>
+</body>
+</html>
